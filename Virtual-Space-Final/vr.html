@@ -1,0 +1,21 @@
+<!DOCTYPE html>
+<!-- Define HTML5. -->
+<html lang="pt-BR"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Virtual Space | RV</title><link rel="stylesheet" href="style.css"><script src="libs/aframe.min.js"></script></head>
+<!-- Importa o motor gráfico e o estilo. -->
+<body class="experience">
+<a-scene id="scene" renderer="antialias: true; colorManagement: true; logarithmicDepthBuffer: false" background="color: #000">
+<a-sky id="sky" radius="5000" color="#000" material="shader: flat; side: back; color: #000"></a-sky>
+<a-light type="ambient" intensity="0.14"></a-light><a-light id="sunlight" type="point" position="0 0 0" intensity="1.25" distance="0" decay="0"></a-light>
+<a-light id="close-light" type="directional" position="-12 8 18" intensity="1.25" visible="false"></a-light>
+<!-- Luz ambiente e luz localizada no Sol. -->
+<a-entity id="solar"><a-sphere id="sun" radius="3.5" material="shader: flat; color: #ffca77"></a-sphere></a-entity>
+<a-entity id="world" visible="false"><a-entity id="world-axis"><a-sphere id="globe" radius="10" segments-width="128" segments-height="96"></a-sphere><a-sphere id="clouds" radius="10.035" segments-width="128" segments-height="96" visible="false"></a-sphere><a-entity id="ring" visible="false"></a-entity><a-entity id="atmosphere" visible="false"></a-entity></a-entity></a-entity>
+<!-- Separa o sistema solar do globo de exploração. -->
+<a-entity id="rig"><a-entity camera="near: 0.01; far: 12000" look-controls="enabled: false"></a-entity></a-entity>
+</a-scene>
+<div id="labels"></div><button id="immersive" class="immersive-toggle">Modo imersivo / controles</button>
+<!-- Os nomes são posicionados pelo JavaScript e o botão recolhe a interface. -->
+<aside class="explorer"><a href="index.html">← Menu</a><h1 id="planet-name">Sistema Solar</h1><div class="actions"><button id="overview">Sistema Solar</button><button id="explore">Explorar planeta</button></div><label for="planet-select">Destino</label><select id="planet-select"></select><p id="description"></p><p id="distance"></p><p id="altitude"></p><div class="actions"><button id="closer">Zoom +</button><button id="farther">Zoom −</button><button id="reset">Centralizar</button><button id="pause">Pausar órbitas</button><button id="scale-mode">Escala real</button></div><label for="speed">Tempo: dias simulados por segundo</label><select id="speed"><option value="0.0416667">1 hora/s</option><option value="1" selected>1 dia/s</option><option value="10">10 dias/s</option><option value="100">100 dias/s</option><option value="1000">1000 dias/s</option></select><p id="clock">0 dias simulados</p><div class="actions"><button id="orbits">Ocultar órbitas</button><button id="names">Ocultar nomes</button></div><!-- Controla a taxa temporal comum à rotação e à translação. --><p id="texture-status" role="status"></p><p class="hint">Clique em um planeta para viajar • arraste para girar • role para aproximar</p><details><summary>Dados e escala</summary><p>Órbita: <span id="period"></span> · Rotação: <span id="day"></span></p><p>Escala didática amplia os planetas. Escala real usa 1 unidade = 1 milhão de km; os planetas tornam-se quase invisíveis. Órbitas elípticas aproximadas, fases iniciais ilustrativas e tempo acelerado. Em velocidades altas, a rotação pode parecer estroboscópica.</p></details></aside>
+<!-- O painel permite alternar modos, alterar a escala e escolher o destino. -->
+<script src="planets.js"></script><script src="textures.js"></script><script src="vr.js"></script>
+</body></html>

@@ -1,0 +1,84 @@
+* { box-sizing: border-box; }
+/* Inclui bordas e espaçamentos internos no tamanho dos elementos. */
+:root { color-scheme: dark; font-family: system-ui, sans-serif; color: #f3f5ff; background: #080c19; }
+/* Define fonte e cores gerais. */
+body { margin: 0; }
+/* Remove a margem padrão do navegador. */
+.home { min-height: 100vh; display: flex; flex-direction: column; background: radial-gradient(ellipse at 80% 40%, #1b294b, #080c19 60%); }
+/* Organiza a página inicial e cria um fundo espacial. */
+.brand, footer { padding: 24px 6vw; letter-spacing: .13em; font-size: 12px; font-weight: 700; }
+.brand span, footer span { color: #a5afc9; font-weight: 400; }
+/* Estiliza cabeçalho e rodapé. */
+.hero { flex: 1; display: grid; grid-template-columns: 1.15fr 1fr; align-items: center; gap: 30px; padding: 30px 6vw 60px; }
+/* Divide a página em texto e ilustração. */
+.eyebrow, .tag { color: #9cbaff; font-size: 11px; letter-spacing: .15em; font-weight: 700; }
+h1 { font-size: clamp(38px, 5.8vw, 82px); line-height: 1.04; margin: 20px 0; letter-spacing: -.055em; }
+.lead { color: #bec7de; max-width: 530px; font-size: 18px; line-height: 1.6; }
+/* Cria uma hierarquia visual para título e descrição. */
+.choices { display: grid; grid-template-columns: repeat(2, 1fr); gap: 14px; margin-top: 32px; }
+.choice { text-decoration: none; color: inherit; padding: 22px; border: 1px solid #3c4969; border-radius: 16px; background: #141c30; transition: .2s; }
+.choice:hover, .choice:focus-visible { border-color: #a5bfff; transform: translateY(-3px); }
+.choice h2 { font-size: 19px; margin: 12px 0; }
+.choice p { color: #b9c3dc; font-size: 14px; line-height: 1.5; margin: 0; }
+/* Formata os cartões de navegação e o efeito ao passar o mouse. */
+.hero-planet { width: 100%; max-width: 650px; justify-self: center; }
+footer { display: flex; justify-content: space-between; gap: 12px; border-top: 1px solid #27324b; }
+/* Ajusta a ilustração e separa o rodapé. */
+.experience { overflow: hidden; }
+.experience a-scene { position: fixed; inset: 0; width: 100%; height: 100%; }
+/* Faz a cena tridimensional ocupar toda a janela. */
+.panel { position: fixed; z-index: 10; top: 16px; left: 16px; width: min(340px, calc(100vw - 32px)); max-height: 68vh; overflow: auto; padding: 18px; background: rgba(8, 13, 29, .92); border: 1px solid #445270; border-radius: 14px; }
+.panel h1 { font-size: 25px; letter-spacing: -.03em; margin: 14px 0; }
+.panel p { font-size: 13px; color: #c4cee5; line-height: 1.5; margin: 8px 0; }
+.panel label { display: block; font-size: 12px; margin: 12px 0 5px; }
+.panel a { color: #aec5ff; }
+/* Sobrepõe um painel legível à cena ou à imagem da câmera. */
+button, select { font: inherit; font-size: 14px; color: #f3f5ff; background: #202e4d; border: 1px solid #526587; border-radius: 8px; padding: 10px; }
+button { cursor: pointer; }
+button:hover { background: #34476d; }
+select { width: 100%; }
+.actions { display: flex; gap: 8px; flex-wrap: wrap; margin-top: 10px; }
+/* Padroniza botões, seletores e grupos de controles. */
+.info { border-top: 1px solid #3c4969; margin-top: 14px; padding-top: 10px; }
+.info strong { color: #a9c3ff; }
+/* Separa as informações científicas do restante do painel. */
+@media (max-width: 700px) { .hero { grid-template-columns: 1fr; } .hero-planet { max-width: 280px; } .choices { grid-template-columns: 1fr; } footer { flex-direction: column; } .panel { max-height: 48vh; padding: 12px; } }
+/* Adapta a interface para telas pequenas. */
+
+/* Identidade visual da versão 2.0. */
+.home { background: radial-gradient(ellipse at 78% 48%, #26334d88, transparent 48%), linear-gradient(110deg,#050812 20%,#0a1325a0), url('assets/stars.jpg') center/cover; }
+.brand { border-bottom: 1px solid #ffffff16; }
+.hero { grid-template-columns: 1.05fr 1fr; gap: 12px; }
+.hero-planet { filter: drop-shadow(0 0 42px #b99d5b35); }
+.choice { background: #131e32a8; backdrop-filter: blur(14px); border-radius: 10px; }
+.choice:hover { background: #243550; }
+/* Cria profundidade, transparência e contraste na página inicial. */
+.panel { width: 300px; background: #0b1220df; backdrop-filter: blur(16px); border: 1px solid #ffffff28; box-shadow: 0 14px 50px #0008; max-height: 85vh; }
+.panel h1 { font-size: 24px; }
+.panel .info strong { font-size: 23px; color: #fff; }
+button, select { background: #17273e; border-color: #415674; }
+button:focus-visible, select:focus-visible, a:focus-visible { outline: 2px solid #9ebfff; }
+/* Ajusta o painel de controle e destaca a seleção de planetas. */
+.panel summary { cursor: pointer; font-size: 12px; letter-spacing: .12em; color: #b7c9e7; padding: 10px 0; }
+#status { padding: 9px; border: 1px solid #57728d; border-radius: 6px; }
+/* Destaca o estado da câmera e permite recolher instruções. */
+@media(max-width: 700px) {
+ .hero { grid-template-columns: 1fr; padding: 24px 6vw; }
+ .hero-planet { max-width: 330px; }
+ .choices { grid-template-columns: 1fr; }
+ .panel { top: auto; bottom: 12px; left: 12px; width: calc(100% - 24px); max-height: 36dvh; padding: 12px; }
+ .panel h1 { font-size: 19px; margin: 6px 0; }
+ .panel .info { margin-top: 8px; }
+ .panel .info strong { font-size: 18px; }
+}
+/* Mantém a área superior livre para enxergar os planetas no celular. */
+#scene canvas { touch-action: none; }
+/* Evita que o gesto de arrastar o mapa role a página no celular. */
+/* Interface de exploração, sem painel sobre o centro do globo. */
+.home { background: #000; } .hero-planet { filter:none; }
+.explorer { position:fixed; z-index:10; left:18px; top:18px; width:245px; padding:16px; background:#101319e8; border:1px solid #ffffff28; border-radius:12px; font-size:13px; }
+.explorer h1 {font-size:30px; margin:12px 0;} .explorer a {color:#aec5ff;} .explorer p {line-height:1.4;} .explorer .hint {color:#aab5c9;} .explorer details {font-size:11px;} .explorer select {margin-top:6px;} .explorer button {font-size:12px;padding:8px;}
+@media(max-width:700px){.explorer{top:auto;bottom:14px;left:10px;width:calc(100% - 20px);max-height:30dvh;overflow:auto;padding:10px}.explorer h1{font-size:20px;margin:5px 0}.explorer .hint{display:none}}
+
+/* Painel compacto, nomes clicáveis e modo sem distrações. */
+.explorer{max-height:calc(100dvh - 36px);overflow:auto;scrollbar-width:thin} .planet-label{position:fixed;z-index:8;transform:translateX(-50%);font-size:11px;padding:4px 7px;background:#050914bb;border:1px solid #829ac455;border-radius:5px;color:#e5efff;white-space:nowrap}.planet-label[hidden]{display:none}.immersive-toggle{position:fixed;right:16px;top:16px;z-index:12;font-size:12px;background:#080d19cc}.hide-controls .explorer,.hide-controls #labels{display:none} @media(max-width:700px){.explorer{max-height:34dvh}.immersive-toggle{top:8px;right:8px}}

@@ -1,0 +1,37 @@
+<!DOCTYPE html>
+<!-- Define HTML5. -->
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Virtual Space | RA</title><link rel="stylesheet" href="style.css">
+  <script src="libs/aframe.min.js"></script>
+  <script src="libs/aframe-ar.js"></script>
+  <!-- Carrega o A-Frame para os objetos 3D e o AR.js para rastrear o marcador usando a câmera. -->
+</head>
+<body class="experience" style="background: transparent">
+  <a-scene embedded arjs="sourceType: webcam; debugUIEnabled: false; detectionMode: mono; cameraParametersUrl: assets/camera_para.dat" vr-mode-ui="enabled: false" xr-mode-ui="enabled: false" renderer="alpha: true; antialias: true">
+    <a-light type="ambient" intensity="0.45"></a-light><a-light type="directional" position="1 2 1" intensity="1"></a-light>
+    <!-- Ativa a câmera, desabilita a interface de RV e ilumina os objetos virtuais. -->
+    <a-marker id="marker" type="pattern" url="assets/patt.hiro" emitevents="true" smooth="true">
+      <a-entity id="planet-model" position="0 0.75 0" animation="property: rotation; to: 0 360 0; dur: 6500; loop: true; easing: linear">
+        <a-sphere id="ar-planet" radius="0.65" segments-width="128" segments-height="96" color="#3789c9"></a-sphere>
+        <a-ring id="ar-ring" radius-inner="0.82" radius-outer="1.15" rotation="-90 0 0" material="color: #ddc38c; side: double" visible="false"></a-ring>
+      </a-entity>
+    </a-marker>
+    <!-- Define o marcador Hiro como origem dos objetos. O planeta gira acima dele; o anel só aparece para Saturno. -->
+    <a-entity camera></a-entity>
+    <!-- Usa a câmera controlada pelo rastreamento do AR.js. -->
+  </a-scene>
+  <aside class="panel">
+    <a href="index.html">← Menu inicial</a><h1>Planetas no seu mundo</h1>
+    <details><summary>COMO USAR A CÂMERA</summary><p>Permita o acesso à câmera e aponte para o <a href="assets/hiro.png" target="_blank" rel="noopener">marcador Hiro</a> impresso ou em outra tela.</p></details>
+    <p><a href="assets/hiro.png" target="_blank" rel="noopener">Abrir marcador Hiro</a></p><p id="status" role="status">Aguardando câmera...</p>
+    <label for="planet-select">Escolher planeta</label><select id="planet-select"></select>
+    <label for="scale">Tamanho do modelo</label><input id="scale" type="range" min="0.5" max="1.5" step="0.1" value="1">
+    <div class="info"><strong id="planet-name"></strong><p id="description"></p><p>Órbita: <span id="period"></span></p><p>Rotação: <span id="day"></span></p></div>
+    <!-- Permite selecionar um planeta, alterar sua escala e acompanhar a detecção do marcador. -->
+  </aside>
+  <script src="planets.js"></script><script src="textures.js"></script><script src="ar.js"></script>
+  <!-- Reutiliza os dados dos planetas e carrega o comportamento específico da RA. -->
+</body>
+</html>
