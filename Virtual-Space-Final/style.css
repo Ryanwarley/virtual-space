@@ -46,7 +46,7 @@ select { width: 100%; }
 /* Adapta a interface para telas pequenas. */
 
 /* Identidade visual da versão 2.0. */
-.home { background: radial-gradient(ellipse at 78% 48%, #26334d88, transparent 48%), linear-gradient(110deg,#050812 20%,#0a1325a0), url('assets/stars.jpg') center/cover; }
+.home { background: radial-gradient(ellipse at 78% 48%, #26334d88, transparent 48%), linear-gradient(110deg,#050812 20%,#0a1325a0), url('assets/milky-way.jpg') center/cover; }
 .brand { border-bottom: 1px solid #ffffff16; }
 .hero { grid-template-columns: 1.05fr 1fr; gap: 12px; }
 .hero-planet { filter: drop-shadow(0 0 42px #b99d5b35); }
@@ -82,3 +82,6 @@ button:focus-visible, select:focus-visible, a:focus-visible { outline: 2px solid
 
 /* Painel compacto, nomes clicáveis e modo sem distrações. */
 .explorer{max-height:calc(100dvh - 36px);overflow:auto;scrollbar-width:thin} .planet-label{position:fixed;z-index:8;transform:translateX(-50%);font-size:11px;padding:4px 7px;background:#050914bb;border:1px solid #829ac455;border-radius:5px;color:#e5efff;white-space:nowrap}.planet-label[hidden]{display:none}.immersive-toggle{position:fixed;right:16px;top:16px;z-index:12;font-size:12px;background:#080d19cc}.hide-controls .explorer,.hide-controls #labels{display:none} @media(max-width:700px){.explorer{max-height:34dvh}.immersive-toggle{top:8px;right:8px}}
+
+/* A cena fica escura durante o carregamento, e o painel cabe em telas pequenas. */
+.experience{background:#000} .experience a-scene{background:#000} @media(max-width:700px){.explorer{max-height:30dvh}.immersive-toggle{max-width:180px}}

@@ -31,12 +31,7 @@ function Get-Asset($relative,$kind,$urls) {
 # Baixa somente recursos ausentes ou invalidos e salva o arquivo apos a verificacao.
 $missing = @()
 if (!(Get-Asset 'libs/aframe.min.js' 'js' @('https://aframe.io/releases/1.6.0/aframe.min.js','https://cdn.jsdelivr.net/npm/aframe@1.6.0/dist/aframe-master.min.js'))) {$missing += 'A-Frame'}
-if (!(Get-Asset 'libs/aframe-ar.js' 'js' @('https://raw.githubusercontent.com/AR-js-org/AR.js/3.4.7/aframe/build/aframe-ar.js','https://raw.githack.com/AR-js-org/AR.js/3.4.7/aframe/build/aframe-ar.js','https://cdn.jsdelivr.net/gh/AR-js-org/AR.js@3.4.7/aframe/build/aframe-ar.js'))) {$missing += 'AR.js'}
-foreach ($file in 'camera_para.dat','patt.hiro') {
-  if (!(Get-Asset "assets/$file" 'data' @("https://raw.githubusercontent.com/AR-js-org/AR.js/3.4.7/data/data/$file","https://raw.githubusercontent.com/AR-js-org/AR.js/master/data/data/$file","https://raw.githubusercontent.com/AR-js-org/AR.js/master/three.js/data/data/$file"))) {$missing += $file}
-}
-if (!(Get-Asset 'assets/hiro.png' 'png' @('https://raw.githubusercontent.com/AR-js-org/AR.js/master/data/images/hiro.png','https://raw.githubusercontent.com/AR-js-org/AR.js/master/three.js/data/images/hiro.png'))) {$missing += 'hiro.png'}
-# Instala o motor grafico, o rastreador e os arquivos de calibracao do marcador.
+# A RA espacial utiliza WebXR ou Quick Look, sem arquivos de marcador.
 foreach ($name in 'mercury','venus_atmosphere','earth_daymap','mars','jupiter','saturn','uranus','neptune','sun','earth_clouds') {
   $file = "2k_$name.jpg"
   if (!(Get-Asset "assets/$file" 'jpg' @("https://www.solarsystemscope.com/textures/download/$file","https://cdn.solarsystemscope.com/textures/download/$file"))) {$missing += $file}

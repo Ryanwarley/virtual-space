@@ -28,16 +28,19 @@ async function choose(i){index=i;const request=++ticket;selectedImage=null;ringI
  if(i===5){try{const r=await loadNamed('saturn_ring_alpha','png');if(request!==ticket)return;ringImage=r;assign(ring.material,'map',r);ring.visible=true;}catch(e){}}
  if(request!==ticket)return;status(`${planets[i].name} · ${img.naturalWidth} × ${img.naturalHeight} px. `+(session?'Aponte para uma superfície.':quickSupported?'Preparando o modelo para o iPhone...':xrSupported?'Abra a RA espacial.':'RA espacial requer um celular compatível.'));
  if(quickSupported)prepareQuick(request);
+ else if(!xrSupported) status('RA espacial exige celular compatível. No notebook, use a RV.');
  }catch(e){if(request===ticket)status('Mapa indisponível. Confira a pasta assets no GitHub.');}}
 select.onchange=()=>choose(Number(select.value));
 // Atualiza os materiais de acordo com o planeta escolhido, sem forçar a versão 2K.
 const quickSupported=Boolean($('quick').relList?.supports?.('ar'));
+// A detecção do suporte é feita antes da preparação do modelo.
 async function prepareQuick(request){try{
  const [Q,E]=await Promise.all([import('https://esm.sh/three@0.170.0'),import('https://esm.sh/three@0.170.0/examples/jsm/exporters/USDZExporter.js')]);if(request!==ticket)return;
  const group=new Q.Group();const map=new Q.Texture(selectedImage);map.colorSpace=Q.SRGBColorSpace;map.needsUpdate=true;
  const body=new Q.Mesh(new Q.SphereGeometry(.18,96,64),new Q.MeshStandardMaterial({map,roughness:1,metalness:0}));body.position.y=index===5?.43:.19;body.rotation.z=tilts[index]*Math.PI/180;group.add(body);
  if(cloudImage){const canvas=document.createElement('canvas');canvas.width=2048;canvas.height=1024;const ctx=canvas.getContext('2d');ctx.drawImage(cloudImage,0,0,2048,1024);const data=ctx.getImageData(0,0,2048,1024);for(let k=0;k<data.data.length;k+=4){const a=data.data[k];data.data[k]=data.data[k+1]=data.data[k+2]=255;data.data[k+3]=a;}ctx.putImageData(data,0,0);const tex=new Q.CanvasTexture(canvas);tex.colorSpace=Q.SRGBColorSpace;const c=new Q.Mesh(new Q.SphereGeometry(.182,96,64),new Q.MeshStandardMaterial({map:tex,transparent:true,roughness:1}));c.position.copy(body.position);group.add(c);}
  if(ringImage){const g=new Q.RingGeometry(.235,.405,192,1), pos=g.attributes.position,u=g.attributes.uv;for(let j=0;j<pos.count;j++)u.setXY(j,(Math.hypot(pos.getX(j),pos.getY(j))-.235)/(.405-.235),.5);const tex=new Q.Texture(ringImage);tex.colorSpace=Q.SRGBColorSpace;tex.needsUpdate=true;const r=new Q.Mesh(g,new Q.MeshStandardMaterial({map:tex,transparent:true,side:Q.DoubleSide,roughness:1}));r.rotation.x=-Math.PI/2;r.position.copy(body.position);group.add(r);}
+ group.scale.setScalar(Number($('scale').value));
  const bytes=await new E.USDZExporter().parseAsync(group,{maxTextureSize:4096});if(request!==ticket)return;if(quickURL)URL.revokeObjectURL(quickURL);quickURL=URL.createObjectURL(new Blob([bytes],{type:'model/vnd.usdz+zip'}));$('quick').href=quickURL;$('quick').hidden=false;status('Modelo pronto. Toque em Ver no ambiente e escolha RA no visualizador.');
  }catch(e){if(request===ticket)status('Não foi possível preparar o modelo. Abra no Safari e confira a conexão; recarregue para tentar novamente.');}}
 // Gera um modelo USDZ para o visualizador nativo da Apple, quando disponível. A exportação depende de internet.
@@ -46,15 +49,16 @@ function place(){if(!session||!reticle.visible)return;anchor.position.setFromMat
 $('xr-start').onclick=async()=>{let next;try{next=await navigator.xr.requestSession('immersive-ar',{requiredFeatures:['hit-test'],optionalFeatures:['dom-overlay'],domOverlay:{root:$('ui')}});session=next;placed=false;model.visible=false;await renderer.xr.setSession(next);const viewer=await next.requestReferenceSpace('viewer');hitSource=await next.requestHitTestSource({space:viewer});next.addEventListener('select',place);next.addEventListener('end',()=>{if(hitSource)hitSource.cancel();hitSource=null;session=null;placed=false;model.visible=false;reticle.visible=false;$('end').hidden=true;$('xr-start').hidden=false;resize();status('Sessão encerrada.');});$('end').hidden=false;$('xr-start').hidden=true;status('Mova o celular até detectar uma superfície e toque para posicionar.');}catch(e){if(next)await next.end().catch(()=>{});session=null;resize();status('RA espacial indisponível neste aparelho ou navegador. Nenhuma sobreposição será exibida.');}};
 // WebXR detecta superfícies reais e permite observar o planeta de diversos ângulos, sem marcador.
 let xrSupported=false;
-if(navigator.xr)navigator.xr.isSessionSupported('immersive-ar').then(ok=>{xrSupported=ok;$('xr-start').hidden=!ok;if(!ok&&!quickSupported)status('Este aparelho não oferece RA espacial neste navegador.');}).catch(()=>{});
+if(navigator.xr)navigator.xr.isSessionSupported('immersive-ar').then(ok=>{xrSupported=ok;$('xr-start').hidden=!ok;if(ok && selectedImage && !quickSupported)status('Planeta pronto. Toque em Ver no ambiente.');if(!ok&&!quickSupported)status('Este aparelho não oferece RA espacial neste navegador.');}).catch(()=>{if(!quickSupported)status('RA espacial indisponível neste navegador.');});
 // Oferece somente rastreamento espacial real, sem câmera simulada.
 $('end').onclick=()=>session?.end();$('ui').addEventListener('beforexrselect',e=>{if(e.target.closest('button,select,input,a'))e.preventDefault();});
 $('toggle').onclick=()=>{const open=$('controls').hidden;$('controls').hidden=!open;$('toggle').setAttribute('aria-expanded',String(open));};
+$('scale').onchange=()=>{if(quickSupported&&selectedImage){$('quick').hidden=true;status('Atualizando tamanho do modelo...');prepareQuick(++ticket);}};
 $('scale').oninput=e=>{const s=Number(e.target.value);model.scale.setScalar(s);if(session)model.position.y=(index===5?.43:.19)*s;};
-$('reset').onclick=()=>{placed=false;model.visible=false;status('Toque novamente para posicionar.');};
+$('reset').onclick=()=>{if(!session){status('Abra a RA espacial para posicionar o planeta.');return;}placed=false;model.visible=false;status('Toque novamente para posicionar.');};
 // Recolhe os controles e modifica a escala ou a posição do objeto sem reiniciar a câmera.
 let last=0;renderer.setAnimationLoop((time,frame)=>{const dt=Math.min(.05,(time-last)/1000||0);last=time;sphere.rotation.y+=dt*Math.PI*2*2/hours[index];cloud.rotation.y=sphere.rotation.y*1.025;
- if(session&&frame&&hitSource){const ref=renderer.xr.getReferenceSpace(), hits=frame.getHitTestResults(hitSource);const pose=hits.length?hits[0].getPose(ref):null;reticle.visible=!!pose&&!placed;if(pose)reticle.matrix.fromArray(pose.transform.matrix);}
+ if(session&&frame&&hitSource){const ref=renderer.xr.getReferenceSpace(), hits=frame.getHitTestResults(hitSource);const pose=ref&&hits.length?hits[0].getPose(ref):null;reticle.visible=!!pose&&!placed;if(pose)reticle.matrix.fromArray(pose.transform.matrix);}
  renderer.render(scene,camera);});
 // Anima a rotação continuamente e atualiza o indicador de superfície a cada quadro.
 choose(2);

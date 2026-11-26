@@ -125,8 +125,8 @@ function view() {
   $('altitude').textContent=mode==='planet'?'Altitude: '+Math.round((zoom/10-1)*radii[selected]).toLocaleString('pt-BR')+' km':'';
 }
 function overview() {
-  flight=null;target.set(0,0,0);mode='solar'; $('solar').setAttribute('visible',true); $('world').setAttribute('visible',false);
-  $('sunlight').setAttribute('light','intensity',1.6);$('close-light').setAttribute('light','intensity',0); $('sunlight').setAttribute('visible',true);$('close-light').setAttribute('visible',false); zoom=real?9800:65; pitch=.95; yaw=0;
+  ticket++;flight=null;target.set(0,0,0);mode='solar'; $('solar').setAttribute('visible',true); $('world').setAttribute('visible',false);
+  $('sunlight').setAttribute('light','intensity',1.6);$('close-light').setAttribute('light','intensity',0); $('sunlight').setAttribute('visible',true);$('close-light').setAttribute('visible',false); zoom=real?9800:Math.max(65,65/Math.max(.65,Math.min(1,innerWidth/innerHeight)));  pitch=.95; yaw=0;
   $('planet-name').textContent='Sistema Solar'; $('description').textContent='Oito planetas em movimento ao redor do Sol.'; $('distance').textContent=''; $('texture-status').textContent='Órbitas animadas. Selecione um planeta para explorar.'; view();
 }
 // Retorna à visão geral, sem perder a animação orbital.

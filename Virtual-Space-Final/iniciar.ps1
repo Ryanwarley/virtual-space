@@ -1,6 +1,7 @@
 $ErrorActionPreference = 'Stop'
-try { & (Join-Path $PSScriptRoot 'instalar-imagens.ps1') } catch { Write-Host $_ -ForegroundColor Red; exit 1 }
-# Prepara os recursos antes de abrir o programa. Se faltar algo, informa o erro.
+$required = @('index.html','vr.html','ar.html','libs/aframe.min.js','assets/milky-way.jpg','assets/2k_mercury.jpg','assets/2k_venus_atmosphere.jpg','assets/2k_earth_daymap.jpg','assets/2k_mars.jpg','assets/2k_jupiter.jpg','assets/2k_saturn.jpg','assets/2k_uranus.jpg','assets/2k_neptune.jpg')
+foreach ($file in $required) { if (!(Test-Path -LiteralPath (Join-Path $PSScriptRoot $file))) { Write-Host "Arquivo ausente: $file" -ForegroundColor Red; exit 1 } }
+# Usa os recursos locais incluidos; nao baixa arquivos ao iniciar a apresentacao.
 $root = [IO.Path]::GetFullPath($PSScriptRoot).TrimEnd([IO.Path]::DirectorySeparatorChar) + [IO.Path]::DirectorySeparatorChar
 $listener = [Net.Sockets.TcpListener]::new([Net.IPAddress]::Loopback,0)
 $listener.Start()
